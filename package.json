@@ -1,0 +1,12 @@
+{
+  "name": "pricetruth-enhanced",
+  "version": "2.0.0",
+  "description": "PriceTruth with 100 demo products, Google/cross-site reviews, High Contrast theme, Deal Score stars, enhanced animations, and authorised live-link backend.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
