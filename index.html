@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceTruth — Check If a Discount Is Real</title>
+  <meta name="description" content="Paste a product link to check past prices, hidden charges, other shopping sites, deal score, and whether to buy now or wait. Demo mode with 50 sample products.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandHomeLink" aria-label="PriceTruth Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect width="28" height="28" rx="8" fill="currentColor" class="brand-mark-bg"/>
+            <path d="M14 5.5L7.5 8.2v5.4c0 4.3 2.8 7.8 6.5 9.2 3.7-1.4 6.5-4.9 6.5-9.2V8.2L14 5.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.8 14.1l2.2 2.2 4.3-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">PriceTruth</span>
+        <span class="demo-pill">Demo data</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="text-link-btn" id="howItWorksBtn">How it works</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light or dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME / SEARCH VIEW -->
+    <section id="homeView" class="view-section active" aria-labelledby="heroTitle">
+      <div class="container hero">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Honest price checks • Demo data for <span data-product-count>50</span> products</span>
+        </div>
+
+        <h1 id="heroTitle" class="hero-title">
+          See the real price behind<br class="hero-break"> every big “sale”.
+        </h1>
+
+        <p class="hero-subtitle">
+          Paste a product link to check past prices, hidden checkout fees, cheaper stores, and whether it makes sense to buy now or wait.
+        </p>
+
+        <!-- Large Search Bar -->
+        <form id="searchForm" class="search-card" novalidate role="search">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+            </span>
+            <input
+              type="url"
+              id="urlInput"
+              class="search-input"
+              placeholder="Paste a product link (or click a sample below)..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Product link"
+            >
+            <button type="button" class="clear-btn" id="clearInputBtn" aria-label="Clear link" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <button type="submit" class="btn-primary search-submit">
+            <span>Check price</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p id="searchError" class="search-error" role="alert" hidden></p>
+
+        <p class="search-note">
+          Live tracking for other shopping links is coming soon. We never invent prices or results.
+        </p>
+
+        <!-- Sample Links Shelf -->
+        <div class="samples-section">
+          <div class="samples-header">
+            <h2 class="samples-title">Try a sample product link</h2>
+            <span class="samples-tag">Demo data • <span data-product-count>50</span> products</span>
+          </div>
+
+          <div class="samples-toolbar">
+            <div class="filter-pills" id="verdictFilterPills" role="group" aria-label="Filter sample products by verdict"></div>
+            <div class="sample-filter-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input
+                type="search"
+                id="sampleFilterInput"
+                class="sample-filter-input"
+                placeholder="Filter by product, store, or category..."
+                autocomplete="off"
+                aria-label="Filter sample products"
+              >
+            </div>
+          </div>
+
+          <p id="samplesCountMeta" class="samples-count-meta" aria-live="polite"></p>
+          <div id="samplesGrid" class="samples-grid" role="list"></div>
+          <div id="samplesEmpty" class="samples-empty" hidden>
+            <p>No sample products match that filter.</p>
+            <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset filters</button>
+          </div>
+        </div>
+
+        <!-- Simple 3-step explainer -->
+        <section id="howItWorksSection" class="steps-section" aria-labelledby="howTitle">
+          <h2 id="howTitle" class="section-heading">How PriceTruth helps you shop smarter</h2>
+          <div class="steps-grid">
+            <article class="card step-card">
+              <span class="step-num">1</span>
+              <h3>Paste any link</h3>
+              <p>Drop in a product link from a shopping site. Right now, you can explore <span data-product-count>50</span> ready-made sample links with realistic demo data.</p>
+            </article>
+            <article class="card step-card">
+              <span class="step-num">2</span>
+              <h3>Check past prices &amp; fees</h3>
+              <p>We compare the advertised “original” price with past selling prices, uncover extra charges, and check what other sites charge in total.</p>
+            </article>
+            <article class="card step-card">
+              <span class="step-num">3</span>
+              <h3>Get a clear verdict</h3>
+              <p>See a simple Deal Score out of 100, possible reasons behind price hikes (with confidence levels), and whether to buy now or wait.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- REPORT VIEW -->
+    <section id="reportView" class="view-section" hidden aria-live="polite">
+      <div class="container report-container">
+        <!-- Report Top Bar -->
+        <div class="report-toolbar">
+          <button type="button" class="btn-ghost" id="backHomeBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>All sample links</span>
+          </button>
+
+          <form id="miniSearchForm" class="mini-search" novalidate role="search">
+            <input
+              type="url"
+              id="miniUrlInput"
+              class="mini-search-input"
+              placeholder="Paste another link..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Check another product link"
+            >
+            <button type="submit" class="btn-secondary mini-search-btn">Check</button>
+          </form>
+        </div>
+
+        <!-- Honest Demo Data Banner -->
+        <div class="demo-banner" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v4M12 16h.01"></path>
+          </svg>
+          <span><strong>Demo data:</strong> This report uses realistic sample figures for demonstration. No live store data is fetched.</span>
+        </div>
+
+        <!-- Rendered report content injected by app.js -->
+        <div id="reportContent"></div>
+      </div>
+    </section>
+
+    <!-- UNKNOWN LINK VIEW -->
+    <section id="unknownView" class="view-section" hidden aria-live="polite">
+      <div class="container unknown-container">
+        <div class="card unknown-card">
+          <span class="unknown-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7.5v5l3 2"></path>
+            </svg>
+          </span>
+          <span class="status-pill pill-amber">Live tracking coming soon</span>
+          <h2 class="unknown-title">We don’t have live data for this link yet</h2>
+          <p class="unknown-url-wrap">
+            Link entered: <code id="unknownDomain" class="unknown-domain"></code>
+          </p>
+          <p class="unknown-copy">
+            Right now, PriceTruth runs in <strong>demo mode</strong> with <span data-product-count>50</span> sample products. To keep things honest, we <strong>never invent prices, history charts, or deal scores</strong> for links we haven’t tracked.
+          </p>
+          <div class="unknown-actions">
+            <button type="button" class="btn-primary" id="unknownBackBtn">Browse the <span data-product-count>50</span> sample links</button>
+          </div>
+
+          <div class="unknown-quick">
+            <p class="unknown-quick-label">Or jump straight into a sample report:</p>
+            <div id="unknownQuickLinks" class="unknown-quick-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>PriceTruth</strong>
+        <span class="footer-sep">•</span>
+        <span>Plain-English price checking (Demo mode)</span>
+      </div>
+      <p class="footer-note">
+        All <span data-product-count>50</span> products use sample <strong>Demo data</strong>. Price hike reasons are possible causes with confidence levels, not confirmed facts. No login or API keys needed.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Plain scripts so the site works both on GitHub Pages and when opened directly -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
